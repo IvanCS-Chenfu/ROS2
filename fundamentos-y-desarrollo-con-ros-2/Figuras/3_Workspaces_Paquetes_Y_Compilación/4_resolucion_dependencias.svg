@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Resolución de dependencias con rosdep</title>
+  <desc id="desc">package.xml declara claves de dependencia; rosdep las compara con el índice de ROS y la plataforma para comprobar disponibilidad o indicar un paquete del sistema; colcon construye el workspace después.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#52657a"/>
+    </marker>
+    <style>
+      .box { fill: #f5f8fc; stroke: #315a7d; stroke-width: 2; }
+      .resolver { fill: #fff7e6; stroke: #bd8421; stroke-width: 2; }
+      .result { fill: #eef7f1; stroke: #28714e; stroke-width: 2; }
+      .label { font: 700 20px sans-serif; fill: #182b3a; text-anchor: middle; }
+      .small { font: 16px sans-serif; fill: #304558; text-anchor: middle; }
+      .caption { font: 15px sans-serif; fill: #44586c; text-anchor: middle; }
+      .arrow { stroke: #52657a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="30" y="30" width="1140" height="370" rx="18" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+  <text x="600" y="72" class="label">De las claves declaradas al build</text>
+
+  <rect x="60" y="130" width="220" height="155" rx="12" class="box"/>
+  <text x="170" y="170" class="label">package.xml</text>
+  <text x="170" y="205" class="small">rclcpp / rclpy</text>
+  <text x="170" y="232" class="small">std_msgs</text>
+  <text x="170" y="263" class="caption">clave y tipo de dependencia</text>
+
+  <path d="M 280 207 L 365 207" class="arrow"/>
+  <text x="322" y="188" class="caption">keys</text>
+
+  <rect x="370" y="130" width="245" height="155" rx="12" class="resolver"/>
+  <text x="492" y="170" class="label">rosdep</text>
+  <text x="492" y="205" class="small">índice de ROS</text>
+  <text x="492" y="232" class="small">+ plataforma</text>
+  <text x="492" y="263" class="caption">update / resolve / check</text>
+
+  <path d="M 615 207 L 700 207" class="arrow"/>
+
+  <rect x="705" y="130" width="210" height="155" rx="12" class="result"/>
+  <text x="810" y="170" class="label">Resultado</text>
+  <text x="810" y="205" class="small">disponible en ROS</text>
+  <text x="810" y="232" class="small">o paquete del sistema</text>
+  <text x="810" y="263" class="caption">--ignore-src omite fuente conocida</text>
+
+  <path d="M 915 207 L 1000 207" class="arrow"/>
+  <text x="957" y="188" class="caption">dependencias listas</text>
+
+  <rect x="1005" y="130" width="135" height="155" rx="12" class="box"/>
+  <text x="1072" y="180" class="label">colcon</text>
+  <text x="1072" y="215" class="small">build</text>
+  <text x="1072" y="252" class="caption">compila</text>
+
+  <text x="600" y="350" class="caption">rosdep resuelve claves; package.xml conserva la declaración y colcon realiza la construcción.</text>
+</svg>
