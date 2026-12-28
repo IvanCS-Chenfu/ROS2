@@ -53,7 +53,11 @@ Con los dos nodos activos, abre:
 ros2 run rqt_graph rqt_graph
 ```
 
-En `rqt_graph`, selecciona **Nodes only** para centrar la vista en los nodos y sus conexiones. Debe verse `lector_sensor_cpp` conectado con `procesador_datos_cpp` a través de `/fundamentos/lectura` (los nombres `_python` si usas Python). La herramienta muestra relaciones ROS; no delimita por sí sola los procesos del sistema operativo.
+En `rqt_graph`, selecciona **Nodes only** para centrar la vista en los nodos y sus conexiones. Si el panel aparece vacío aunque `ros2 node list` ya muestre los nodos, pulsa el botón de refresco de la esquina superior izquierda para volver a consultar el grafo. En esta práctica debe verse `lector_sensor_cpp` conectado con `procesador_datos_cpp` a través de `/fundamentos/lectura` (los nombres `_python` si usas Python).
+
+![Captura de rqt_graph con la pareja C++ del ejercicio](../../Figuras/1_Qué_Es_ROS_2_Y_Cómo_Está_Organizado/2_captura_rqt_graph.png)
+
+La herramienta muestra relaciones ROS; no delimita por sí sola los procesos del sistema operativo.
 
 ## Qué demuestra la práctica
 
