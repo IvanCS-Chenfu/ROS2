@@ -44,11 +44,11 @@ Cada terminal mantiene su propio entorno. Al abrir otra, vuelve a cargar el setu
 Cuando construyas un workspace, este puede cargarse por encima de Jazzy. Sustituye ambas rutas por las ubicaciones reales:
 
 ```bash
-source <ruta_a_ROS2_Jazzy>/setup.bash
-source <ruta_a_workspace>/install/setup.bash
+source "<ruta_a_ROS2_Jazzy>/setup.bash"
+source "<ruta_a_workspace>/install/setup.bash"
 ```
 
-La instalación base es el **underlay** y el workspace es el **overlay**. El overlay añade sus paquetes y puede tener prioridad si hay paquetes con el mismo nombre. La creación y compilación del workspace se desarrolla en [3.1, Estructura de un workspace](https://github.com/IvanCS-Chenfu/ROS2/wiki/Fundamentos-y-desarrollo-con-ROS-2#s31).
+Sustituye los marcadores por las rutas reales y conserva las comillas, sobre todo si alguna carpeta contiene espacios. La instalación base es el **underlay** y el workspace es el **overlay**. El overlay añade sus paquetes y puede tener prioridad si hay paquetes con el mismo nombre. La creación y compilación del workspace se desarrolla en [3.1, Estructura de un workspace](https://github.com/IvanCS-Chenfu/ROS2/wiki/Fundamentos-y-desarrollo-con-ROS-2#s31).
 
 ![Diagrama del underlay y overlay de ROS 2: orden de activación en la shell y prioridad de búsqueda de paquetes](https://raw.githubusercontent.com/IvanCS-Chenfu/ROS2/main/fundamentos-y-desarrollo-con-ros-2/Figuras/2_Entorno_De_Trabajo/2_underlay_overlay.svg)
 
