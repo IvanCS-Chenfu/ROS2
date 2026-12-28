@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Flujo de construcción de paquetes con colcon</title>
+  <desc id="desc">Desde los paquetes fuente en src, colcon usa el build type de cada paquete para generar build y install. Después se activa install/setup.bash y se ejecutan los nodos.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#52657a"/>
+    </marker>
+    <style>
+      .box { fill: #f5f8fc; stroke: #315a7d; stroke-width: 2; }
+      .artifact { fill: #eef7f1; stroke: #28714e; stroke-width: 2; }
+      .label { font: 700 20px sans-serif; fill: #182b3a; text-anchor: middle; }
+      .small { font: 16px sans-serif; fill: #304558; text-anchor: middle; }
+      .arrow { stroke: #52657a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .caption { font: 15px sans-serif; fill: #44586c; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="30" y="30" width="1140" height="370" rx="18" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+  <text x="600" y="72" class="label">De los paquetes fuente a los nodos ejecutables</text>
+
+  <rect x="65" y="130" width="230" height="155" rx="12" class="box"/>
+  <text x="180" y="170" class="label">src/</text>
+  <text x="180" y="205" class="small">ament_cmake</text>
+  <text x="180" y="232" class="small">ament_python</text>
+  <text x="180" y="263" class="caption">package.xml define el build type</text>
+
+  <path d="M 295 207 L 385 207" class="arrow"/>
+  <text x="340" y="188" class="caption">colcon build</text>
+
+  <rect x="390" y="130" width="230" height="155" rx="12" class="box"/>
+  <text x="505" y="170" class="label">Construcción</text>
+  <text x="505" y="205" class="small">ament_cmake</text>
+  <text x="505" y="232" class="small">compila el ejecutable</text>
+  <text x="505" y="263" class="small">ament_python instala el módulo</text>
+
+  <path d="M 620 207 L 710 207" class="arrow"/>
+
+  <rect x="715" y="130" width="190" height="155" rx="12" class="artifact"/>
+  <text x="810" y="170" class="label">install/</text>
+  <text x="810" y="205" class="small">paquetes instalados</text>
+  <text x="810" y="235" class="small">y sus ejecutables</text>
+
+  <path d="M 905 207 L 995 207" class="arrow"/>
+  <text x="950" y="188" class="caption">source install</text>
+
+  <rect x="1000" y="130" width="140" height="155" rx="12" class="artifact"/>
+  <text x="1070" y="177" class="label">ros2 run</text>
+  <text x="1070" y="212" class="small">nodo C++</text>
+  <text x="1070" y="239" class="small">o Python</text>
+
+  <rect x="390" y="325" width="515" height="42" rx="8" fill="#fff7e6" stroke="#c58b22" stroke-width="1.5"/>
+  <text x="647" y="352" class="caption">build/ guarda productos intermedios; log/ registra la ejecución de colcon</text>
+</svg>
