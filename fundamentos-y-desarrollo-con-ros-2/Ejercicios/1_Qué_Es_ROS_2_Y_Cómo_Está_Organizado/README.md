@@ -61,4 +61,6 @@ ros2 run fundamentos_distribuidos_python procesador_datos
 - El procesador necesita que exista un lector compatible para recibir medidas.
 - La separación permite cambiar una responsabilidad sin reescribir la otra, pero introduce una conexión y un contrato de datos que habrá que mantener.
 
+Para inspeccionar los nombres de los nodos, sus interfaces y los procesos que los alojan, sigue la guía [Inspeccionar nodos y procesos](2_inspeccionar_nodos.md). Las dos implementaciones son equivalentes; basta ejecutar una pareja cada vez.
+
 El intercambio se realiza por un topic y usa `std_msgs/msg/Int32`. El ejercicio no explica todavía las políticas de QoS ni el diseño detallado de topics; esos conceptos se desarrollan en el tema de comunicación.
