@@ -71,7 +71,7 @@ El ejemplo se construye como el ejecutable `nodo_minimo` del paquete `fundamento
 4. Finalizarlo con `Ctrl+C` y comprobar que desaparece de la lista.
 5. Volver a iniciarlo con `-r __node:=nodo_personalizado` y comprobar el nuevo nombre en el log y en `ros2 node list`.
 
-Vídeo pendiente de grabación por el usuario. Debe hacer visible el ciclo de ejecución y distinguir el nombre del ejecutable del nombre del nodo ROS.
+**TODO — vídeo (grabación a cargo del usuario):** mostrar el build, el mensaje de arranque, la inspección con `ros2 node list` y `ros2 node info`, el cierre con `Ctrl+C` y el remapping del nombre. Debe hacer visible el ciclo de ejecución y distinguir el nombre del ejecutable del nombre del nodo ROS.
 
 ## Errores habituales
 
