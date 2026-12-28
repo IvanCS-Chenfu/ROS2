@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-labelledby="title description">
+  <title id="title">Capas de software y generación de interfaces en ROS 2</title>
+  <desc id="description">La ruta de ejecución conecta el código C++ o Python con rclcpp o rclpy, rcl, la interfaz rmw, una implementación RMW y el middleware. A un lado, una ruta de construcción muestra cómo rosidl genera tipos para los lenguajes a partir de interfaces.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .title { font: 700 28px system-ui, sans-serif; fill: #172554; }
+      .section { font: 700 19px system-ui, sans-serif; fill: #172554; }
+      .label { font: 700 17px system-ui, sans-serif; fill: #172554; }
+      .body { font: 15px system-ui, sans-serif; fill: #334155; }
+      .small { font: 13px system-ui, sans-serif; fill: #475569; }
+      .app { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; rx: 12; }
+      .shared { fill: #f1f5f9; stroke: #475569; stroke-width: 2; rx: 12; }
+      .mw { fill: #ecfeff; stroke: #0891b2; stroke-width: 2; rx: 12; }
+      .build { fill: #faf5ff; stroke: #7c3aed; stroke-width: 2; rx: 12; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 18; }
+    </style>
+  </defs>
+  <rect width="1240" height="760" fill="#ffffff"/>
+  <text x="52" y="54" class="title">Dos rutas relacionadas: ejecución y generación de interfaces</text>
+
+  <rect x="40" y="88" width="770" height="630" class="panel"/>
+  <text x="70" y="124" class="section">Durante la ejecución · recorrido simplificado de una publicación</text>
+
+  <rect x="92" y="154" width="286" height="66" class="app"/>
+  <text x="235" y="182" text-anchor="middle" class="label">Código de aplicación C++</text>
+  <text x="235" y="204" text-anchor="middle" class="small">crea un publisher y publica</text>
+  <rect x="470" y="154" width="286" height="66" class="app"/>
+  <text x="613" y="182" text-anchor="middle" class="label">Código de aplicación Python</text>
+  <text x="613" y="204" text-anchor="middle" class="small">crea una subscription y procesa</text>
+
+  <line x1="235" y1="220" x2="235" y2="255" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="613" y1="220" x2="613" y2="255" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="92" y="267" width="286" height="66" class="app"/>
+  <text x="235" y="295" text-anchor="middle" class="label">rclcpp</text>
+  <text x="235" y="317" text-anchor="middle" class="small">client library para C++</text>
+  <rect x="470" y="267" width="286" height="66" class="app"/>
+  <text x="613" y="295" text-anchor="middle" class="label">rclpy</text>
+  <text x="613" y="317" text-anchor="middle" class="small">client library para Python</text>
+
+  <line x1="235" y1="333" x2="235" y2="367" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="613" y1="333" x2="613" y2="367" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="185" y="379" width="478" height="62" class="shared"/>
+  <text x="424" y="406" text-anchor="middle" class="label">rcl · funcionalidad cliente común en C</text>
+  <text x="424" y="428" text-anchor="middle" class="small">las client libraries la usan; conservan APIs propias del lenguaje</text>
+
+  <line x1="424" y1="441" x2="424" y2="473" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="185" y="485" width="478" height="58" class="shared"/>
+  <text x="424" y="520" text-anchor="middle" class="label">Interfaz rmw</text>
+
+  <line x1="424" y1="543" x2="424" y2="574" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="185" y="586" width="478" height="58" class="mw"/>
+  <text x="424" y="611" text-anchor="middle" class="label">Implementación RMW activa</text>
+  <text x="424" y="633" text-anchor="middle" class="small">por ejemplo, rmw_fastrtps_cpp</text>
+
+  <line x1="424" y1="644" x2="424" y2="671" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="185" y="680" width="478" height="26" class="mw"/>
+  <text x="424" y="699" text-anchor="middle" class="small">Middleware subyacente (p. ej., DDS)</text>
+
+  <rect x="842" y="88" width="358" height="630" class="panel"/>
+  <text x="872" y="124" class="section">Durante la construcción</text>
+  <text x="872" y="150" class="small">Los tipos se preparan antes de ejecutar nodos.</text>
+
+  <rect x="882" y="190" width="278" height="84" class="build"/>
+  <text x="1021" y="222" text-anchor="middle" class="label">Interfaces ROS</text>
+  <text x="1021" y="248" text-anchor="middle" class="body">.msg · .srv · .action</text>
+
+  <line x1="1021" y1="274" x2="1021" y2="318" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow-muted)"/>
+  <rect x="882" y="330" width="278" height="74" class="build"/>
+  <text x="1021" y="361" text-anchor="middle" class="label">rosidl</text>
+  <text x="1021" y="384" text-anchor="middle" class="small">genera soporte para lenguajes</text>
+
+  <line x1="1021" y1="404" x2="1021" y2="448" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow-muted)"/>
+  <rect x="882" y="460" width="278" height="90" class="build"/>
+  <text x="1021" y="493" text-anchor="middle" class="label">Tipos generados</text>
+  <text x="1021" y="520" text-anchor="middle" class="body">C++ y Python</text>
+  <text x="1021" y="540" text-anchor="middle" class="small">los consumen las aplicaciones</text>
+
+  <text x="1021" y="606" text-anchor="middle" class="small">Los tipos generados se usan en las apps.</text>
+  <text x="1021" y="628" text-anchor="middle" class="small">Se preparan en build, no al publicar mensajes.</text>
+</svg>
