@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+
+from fundamentos_distribuidos_python.lector_sensor import main
+
+main()
