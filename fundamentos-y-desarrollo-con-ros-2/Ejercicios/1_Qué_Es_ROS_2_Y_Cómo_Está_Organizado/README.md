@@ -63,4 +63,6 @@ ros2 run fundamentos_distribuidos_python procesador_datos
 
 Para inspeccionar los nombres de los nodos, sus interfaces y los procesos que los alojan, sigue la guía [Inspeccionar nodos y procesos](2_inspeccionar_nodos.md). Las dos implementaciones son equivalentes; basta ejecutar una pareja cada vez.
 
+Para observar cómo el dominio afecta al discovery entre C++ y Python, sigue la práctica [Comparar dominios ROS](3_comparar_dominios_ros.md).
+
 El intercambio se realiza por un topic y usa `std_msgs/msg/Int32`. El ejercicio no explica todavía las políticas de QoS ni el diseño detallado de topics; esos conceptos se desarrollan en el tema de comunicación.

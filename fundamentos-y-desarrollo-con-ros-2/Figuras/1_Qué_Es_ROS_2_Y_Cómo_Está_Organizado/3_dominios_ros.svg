@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title description">
+  <title id="title">Efecto de ROS_DOMAIN_ID en el descubrimiento</title>
+  <desc id="description">A la izquierda, dos nodos C++ y Python comparten el dominio 42 y se descubren y comunican mediante un topic. A la derecha, los nodos usan los dominios 42 y 43, quedan separados y no intercambian datos.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title { font: 700 27px system-ui, sans-serif; fill: #172554; }
+      .head { font: 700 19px system-ui, sans-serif; fill: #172554; }
+      .label { font: 700 16px system-ui, sans-serif; fill: #172554; }
+      .body { font: 15px system-ui, sans-serif; fill: #334155; }
+      .small { font: 13px system-ui, sans-serif; fill: #475569; }
+      .domain { fill: #f8fafc; stroke: #64748b; stroke-width: 2; stroke-dasharray: 8 5; rx: 18; }
+      .node { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; rx: 14; }
+      .topic { fill: #ecfeff; stroke: #0891b2; stroke-width: 2; rx: 12; }
+      .separate { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.5; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1200" height="610" fill="#ffffff"/>
+  <text x="50" y="52" class="title">El dominio determina qué participantes se descubren</text>
+
+  <rect x="40" y="86" width="540" height="470" class="domain"/>
+  <text x="68" y="122" class="head">Mismo dominio · ROS_DOMAIN_ID=42</text>
+  <text x="68" y="150" class="body">Los nodos se descubren y el subscriber recibe datos.</text>
+  <rect x="74" y="207" width="190" height="90" class="node"/>
+  <text x="169" y="244" text-anchor="middle" class="label">/lector_sensor_cpp</text>
+  <text x="169" y="271" text-anchor="middle" class="small">publisher C++</text>
+  <line x1="264" y1="252" x2="310" y2="252" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="320" y="218" width="210" height="70" class="topic"/>
+  <text x="425" y="248" text-anchor="middle" class="label">/fundamentos/lectura</text>
+  <text x="425" y="273" text-anchor="middle" class="small">std_msgs/msg/Int32</text>
+  <line x1="425" y1="288" x2="425" y2="350" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="320" y="365" width="210" height="90" class="node"/>
+  <text x="425" y="402" text-anchor="middle" class="label">/procesador_datos_python</text>
+  <text x="425" y="429" text-anchor="middle" class="small">subscriber Python</text>
+
+  <rect x="620" y="86" width="540" height="470" class="domain"/>
+  <text x="648" y="122" class="head">Dominios distintos · 42 y 43</text>
+  <text x="648" y="150" class="body">Los nodos no se descubren y el subscriber no recibe.</text>
+  <rect x="654" y="206" width="220" height="110" class="node"/>
+  <text x="764" y="244" text-anchor="middle" class="label">/lector_sensor_cpp</text>
+  <text x="764" y="271" text-anchor="middle" class="small">publisher · dominio 42</text>
+  <rect x="910" y="206" width="220" height="110" class="node"/>
+  <text x="1020" y="244" text-anchor="middle" class="label">/procesador_datos_python</text>
+  <text x="1020" y="271" text-anchor="middle" class="small">subscriber · dominio 43</text>
+  <line x1="874" y1="261" x2="910" y2="261" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M 886 248 L 899 274 M 899 248 L 886 274" stroke="#dc2626" stroke-width="3"/>
+  <rect x="690" y="373" width="400" height="82" class="separate"/>
+  <text x="890" y="407" text-anchor="middle" class="label">Dos grupos de discovery separados</text>
+  <text x="890" y="433" text-anchor="middle" class="small">Cada nodo permanece activo en su propio dominio.</text>
+
+  <text x="600" y="590" text-anchor="middle" class="small">Los IDs iguales son necesarios para descubrirse; topic, tipo, QoS y red también importan para comunicar.</text>
+</svg>
