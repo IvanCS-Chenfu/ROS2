@@ -1,3 +1,4 @@
 # Recursos del apartado 3 — Workspaces, paquetes y compilación
 
 - [3.1. Crear y reconocer la estructura de un workspace](1_crear_y_reconocer_workspace.md)
+- [3.2. Comparar paquetes C++ y Python](2_comparar_paquetes_cpp_python.md)
