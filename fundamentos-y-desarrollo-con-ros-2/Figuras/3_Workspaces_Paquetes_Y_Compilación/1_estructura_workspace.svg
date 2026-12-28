@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Estructura de un workspace ROS 2 antes y después de compilar</title>
+  <desc id="desc">Antes de compilar, el workspace contiene src y un paquete fuente. Después de colcon build, aparecen build, install y log al mismo nivel que src.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#344054" />
+    </marker>
+    <style>
+      .text { font-family: Inter, Arial, sans-serif; fill: #17212b; }
+      .title { font-size: 34px; font-weight: 700; }
+      .head { font-size: 26px; font-weight: 700; }
+      .dir { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 22px; font-weight: 700; }
+      .desc { font-size: 18px; }
+      .small { font-size: 16px; }
+      .arrow { stroke: #344054; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .before { fill: #edf5ff; stroke: #3478b5; stroke-width: 3; }
+      .after { fill: #f5f8fc; stroke: #75859a; stroke-width: 2; }
+      .generated { fill: #eaf7ef; stroke: #26834c; stroke-width: 2; }
+      .package { fill: #fff3dc; stroke: #a56a00; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="#f7f9fc" />
+  <text class="text title" x="60" y="64">Un workspace cambia al construir sus paquetes</text>
+  <text class="text desc" x="60" y="101">colcon crea los espacios de trabajo junto a src; cada carpeta tiene un propósito distinto.</text>
+
+  <rect x="55" y="145" width="485" height="525" rx="20" fill="#ffffff" stroke="#c2ccd6" stroke-width="2" />
+  <text class="text head" x="90" y="195">Antes de compilar</text>
+  <rect class="before" x="90" y="225" width="415" height="390" rx="16" />
+  <text class="text dir" x="120" y="270">ros2_ws_3_1/</text>
+  <rect class="package" x="130" y="300" width="340" height="275" rx="12" />
+  <text class="text dir" x="158" y="343">src/</text>
+  <text class="text dir" x="190" y="388">fundamentos_cpp/</text>
+  <text class="text desc" x="212" y="432">package.xml</text>
+  <text class="text desc" x="212" y="465">CMakeLists.txt</text>
+  <text class="text desc" x="212" y="498">src/</text>
+  <text class="text small" x="120" y="590">Fuentes de los paquetes que se construirán.</text>
+
+  <path class="arrow" d="M 565 405 L 810 405" />
+  <rect x="605" y="345" width="165" height="110" rx="16" fill="#fff" stroke="#aeb9c4" stroke-width="2" />
+  <text class="text dir" x="628" y="387">colcon</text>
+  <text class="text small" x="626" y="420">build</text>
+
+  <rect x="850" y="145" width="495" height="525" rx="20" fill="#ffffff" stroke="#c2ccd6" stroke-width="2" />
+  <text class="text head" x="885" y="195">Después de compilar</text>
+  <rect class="after" x="885" y="225" width="425" height="390" rx="16" />
+  <text class="text dir" x="910" y="265">ros2_ws_3_1/</text>
+  <rect class="generated" x="925" y="285" width="345" height="55" rx="10" />
+  <text class="text dir" x="945" y="320">build/</text>
+  <text class="text small" x="1060" y="320">intermedios</text>
+  <rect class="generated" x="925" y="350" width="345" height="70" rx="10" />
+  <text class="text dir" x="945" y="384">install/</text>
+  <text class="text small" x="945" y="407">paquete instalado y setup.bash</text>
+  <rect class="generated" x="925" y="430" width="345" height="55" rx="10" />
+  <text class="text dir" x="945" y="465">log/</text>
+  <text class="text small" x="1060" y="465">registros</text>
+  <rect class="package" x="925" y="495" width="345" height="65" rx="10" />
+  <text class="text dir" x="945" y="537">src/</text>
+  <text class="text small" x="1060" y="537">fuentes originales</text>
+  <text class="text small" x="910" y="590">Los directorios generados no sustituyen src/.</text>
+
+  <text class="text small" x="60" y="716">La estructura de build e install puede contener subcarpetas distintas según el paquete y la configuración.</text>
+</svg>
